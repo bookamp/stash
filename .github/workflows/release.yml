@@ -1,0 +1,122 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Optional v* tag name to publish a release (leave blank to build artifacts only)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out Stash
+        uses: actions/checkout@v4
+        with:
+          path: stash
+
+      - name: Check out ps5-react toolchain
+        uses: actions/checkout@v4
+        with:
+          repository: MyLuxy/overdrive
+          ref: 130f45ce2405637bc7d6fbdef8ccad38dcdcbbd6
+          sparse-checkout: ps5-react
+          path: overdrive
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang-18 lld-18 llvm-18 llvm-18-dev cmake ninja-build nasm \
+            python3-venv zlib1g-dev build-essential pkg-config unzip zip curl zstd
+          for tool in clang clang++ lld ld.lld llvm-config; do
+            sudo ln -sf "/usr/bin/${tool}-18" "/usr/local/bin/${tool}"
+          done
+
+      - name: Set up Python & Node dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check -r overdrive/ps5-react/requirements.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          cd overdrive/ps5-react
+          npm ci
+
+      - name: Cache ps5-react downloaded SDKs
+        uses: actions/cache@v4
+        with:
+          path: overdrive/ps5-react/.deps
+          key: ps5-react-deps-${{ hashFiles('overdrive/ps5-react/dependencies.lock.json') }}
+
+      - name: Build PS5 title (PPSA99782)
+        working-directory: overdrive/ps5-react
+        run: |
+          python3 tools/build_ps5.py --app-dir "$GITHUB_WORKSPACE/stash/app" --llvm /usr/lib/llvm-18/bin
+
+      - name: Stage & prune unused ELFs
+        run: |
+          mkdir -p dist
+          cp -R overdrive/ps5-react/dist/PPSA99782 dist/PPSA99782
+          rm -f \
+            dist/PPSA99782/rar-extract.elf \
+            dist/PPSA99782/pkg-helper.elf \
+            dist/PPSA99782/browser-capture.elf \
+            dist/PPSA99782/relauncher.elf
+          du -sh dist/PPSA99782
+
+      - name: Package Stash.ffpfsc, Stash.exfat, and Stash.pkg
+        run: |
+          chmod 777 dist
+          docker run --rm --entrypoint /ps5upload-engine \
+            -v "$GITHUB_WORKSPACE/dist:/work" \
+            ghcr.io/phantomptr/ps5upload-engine-webui:latest \
+            convert /work/PPSA99782 --to ffpfsc --out /work --name Stash --full-verify
+
+          docker run --rm --entrypoint /ps5upload-engine \
+            -v "$GITHUB_WORKSPACE/dist:/work" \
+            ghcr.io/phantomptr/ps5upload-engine-webui:latest \
+            convert /work/PPSA99782 --to exfat --out /work --name Stash --full-verify
+
+          docker run --rm --entrypoint /ps5upload-engine \
+            -v "$GITHUB_WORKSPACE/dist:/work" \
+            ghcr.io/phantomptr/ps5upload-engine-webui:latest \
+            convert /work/PPSA99782 --to pkg --out /work --level fast --full-verify
+
+          mv dist/UP9000-PPSA99782_00-STASH00000000000.pkg dist/Stash.pkg
+          ls -lh dist/Stash.ffpfsc dist/Stash.exfat dist/Stash.pkg
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Stash-PPSA99782
+          path: |
+            dist/Stash.ffpfsc
+            dist/Stash.exfat
+            dist/Stash.pkg
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/Stash.ffpfsc dist/Stash.exfat dist/Stash.pkg --clobber
+          else
+            gh release create "$TAG" dist/Stash.ffpfsc dist/Stash.exfat dist/Stash.pkg \
+              --title "Stash $TAG" \
+              --generate-notes \
+              --target "${{ github.sha }}"
+          fi
