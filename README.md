@@ -10,6 +10,8 @@ If you keep PS5/PS4 backups on a computer or server using **[ps5upload](https://
 - **Uninstall cleanly on your terms:** Stash detects existing saves across all local PS5 user profiles and lets you choose **Uninstall (Keep Saves)** or **Uninstall + Delete Saves** without leaving orphaned AppDB entries or leftover files behind.
 - **Nothing new to host:** Unlike apps that require their own server or Docker container, Stash talks directly to the `ps5upload` server and on-console tools (`ShadowMount+`, `elfldr`, `kstuff`) you already run.
 
+**[Download Latest Release (`Stash.ffpfsc`, `Stash.exfat`, `Stash.pkg`)](https://github.com/bookamp/stash/releases/latest)**
+
 ![Stash Library Grid](docs/screenshots/library-grid.png)
 
 ---
@@ -105,7 +107,7 @@ Stash builds using the `overdrive-builder:ubuntu24` container (`ps5-react`) and 
 ./build.sh
 ```
 
-Outputs `dist/Stash.ffpfsc`, `dist/Stash.exfat`, and `dist/Stash.pkg`. Tagging `v*` (e.g. `v1.0.0-beta.1` for a GitHub Pre-release) automatically builds and attaches all three formats via [.github/workflows/release.yml](.github/workflows/release.yml).
+Outputs `dist/Stash.ffpfsc`, `dist/Stash.exfat`, and `dist/Stash.pkg`. Tagging `v*` (e.g. `v1.0.0`) automatically builds and attaches all three formats via [.github/workflows/release.yml](.github/workflows/release.yml).
 
 ### Generating Test Stubs (`Game 1` – `Game 20`)
 
