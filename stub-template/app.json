@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/half144/ps5-react/main/app.schema.json",
+  "titleId": "PPSA99801",
+  "contentId": "UP9000-PPSA99801_00-STASHSTUB0000001",
+  "name": "Game 1",
+  "version": "01.000.000",
+  "render": { "width": 1920, "height": 1080 },
+  "surface": { "width": 1920, "height": 1080 },
+  "refreshRate": 60,
+  "filesystemAccess": "console",
+  "networking": true,
+  "timeoutSeconds": 0
+}
