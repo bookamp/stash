@@ -104,7 +104,7 @@ Stash builds using the `overdrive-builder:ubuntu24` container (`ps5-react`) and 
 ./build.sh
 ```
 
-Outputs `dist/Stash.ffpfsc`, `dist/Stash.exfat`, and `dist/Stash.pkg` (and copies `Stash.ffpfsc` to `/Users/bookamp/Documents/ps5-14.42/` if present). Tagging `v*` (e.g. `v1.0.0`) automatically builds and attaches all three formats to a GitHub Release via [.github/workflows/release.yml](.github/workflows/release.yml).
+Outputs `dist/Stash.ffpfsc`, `dist/Stash.exfat`, and `dist/Stash.pkg`. Tagging `v*` (e.g. `v1.0.0`) automatically builds and attaches all three formats to a GitHub Release via [.github/workflows/release.yml](.github/workflows/release.yml).
 
 ### Generating Test Stubs (`Game 1` – `Game 20`)
 
@@ -114,7 +114,7 @@ If you want lightweight placeholder packages across all supported formats to tes
 ./generate-stubs.sh
 ```
 
-This builds `stub-template/` (`Game 1`–`Game 20`, `PPSA99801`–`PPSA99820`) into `/Users/bookamp/Downloads/ps5-stubs` with 4 packages each of `.ffpfsc`, `.ffpkg`, `.ffpfs`, `.exfat`, and `.pkg`.
+This builds `stub-template/` (`Game 1`–`Game 20`, `PPSA99801`–`PPSA99820`) into `~/Downloads/ps5-stubs` (`$OUT_DIR`) with 4 packages each of `.ffpfsc`, `.ffpkg`, `.ffpfs`, `.exfat`, and `.pkg`.
 
 ---
 

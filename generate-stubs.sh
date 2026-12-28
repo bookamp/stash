@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-STASH_DIR="/Users/bookamp/Docker/PS5/stash"
-PS5_REACT_DIR="/Users/bookamp/Docker/PS5/overdrive-watcher/repo/ps5-react"
+STASH_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+PS5_REACT_DIR="${PS5_REACT_DIR:-$STASH_DIR/../overdrive-watcher/repo/ps5-react}"
 STUB_APP="$STASH_DIR/stub-template"
 WORK_DIR="$STASH_DIR/.stub-work"
-OUT_DIR="/Users/bookamp/Downloads/ps5-stubs"
+OUT_DIR="${OUT_DIR:-$HOME/Downloads/ps5-stubs}"
 
 cleanup() {
   rm -rf "$WORK_DIR"

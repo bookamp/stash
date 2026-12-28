@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-STASH_DIR="/Users/bookamp/Docker/PS5/stash"
-PS5_REACT_DIR="/Users/bookamp/Docker/PS5/overdrive-watcher/repo/ps5-react"
+STASH_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+PS5_REACT_DIR="${PS5_REACT_DIR:-$STASH_DIR/../overdrive-watcher/repo/ps5-react}"
 TITLE_ID="PPSA99782"
 DIST_DIR="$STASH_DIR/dist"
-DOC_STAGE="/Users/bookamp/Documents/ps5-14.42"
+DOC_STAGE="${DOC_STAGE:-$HOME/Documents/ps5-14.42}"
 
 mkdir -p "$DIST_DIR"
 
