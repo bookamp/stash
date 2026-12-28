@@ -112,10 +112,11 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             TAG="${{ inputs.tag }}"
           fi
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/Stash.ffpfsc dist/Stash.exfat dist/Stash.pkg --clobber
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/Stash.ffpfsc dist/Stash.exfat dist/Stash.pkg --repo "${{ github.repository }}" --clobber
           else
             gh release create "$TAG" dist/Stash.ffpfsc dist/Stash.exfat dist/Stash.pkg \
+              --repo "${{ github.repository }}" \
               --title "Stash $TAG" \
               --generate-notes \
               --target "${{ github.sha }}"
