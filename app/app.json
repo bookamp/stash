@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/half144/ps5-react/main/app.schema.json",
+  "titleId": "PPSA99782",
+  "contentId": "UP9000-PPSA99782_00-STASH00000000000",
+  "name": "Stash",
+  "version": "01.000.000",
+  "render": { "width": 1920, "height": 1080 },
+  "surface": { "width": 1920, "height": 1080 },
+  "refreshRate": 60,
+  "filesystemAccess": "console",
+  "networking": true,
+  "timeoutSeconds": 0
+}
