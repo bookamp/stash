@@ -53,6 +53,7 @@ If you keep PS5/PS4 backups on a computer or server using **[ps5upload](https://
 
 ## Firmware Compatibility
 
+* **Status:** **Beta** — currently tested only on one local PS5 (`14.42`) + Mac `ps5upload` setup. Untested on other firmware versions, external drives, or other host OSes; issues and PRs are welcome.
 * **Tested on:** PS5 firmware **14.42**
 * **Expected compatibility:** Older jailbroken PS5 firmware versions capable of running `kstuff`, `ShadowMount+`, and `elfldr`.
 
@@ -104,7 +105,7 @@ Stash builds using the `overdrive-builder:ubuntu24` container (`ps5-react`) and 
 ./build.sh
 ```
 
-Outputs `dist/Stash.ffpfsc`, `dist/Stash.exfat`, and `dist/Stash.pkg`. Tagging `v*` (e.g. `v1.0.0`) automatically builds and attaches all three formats to a GitHub Release via [.github/workflows/release.yml](.github/workflows/release.yml).
+Outputs `dist/Stash.ffpfsc`, `dist/Stash.exfat`, and `dist/Stash.pkg`. Tagging `v*` (e.g. `v1.0.0-beta.1` for a GitHub Pre-release) automatically builds and attaches all three formats via [.github/workflows/release.yml](.github/workflows/release.yml).
 
 ### Generating Test Stubs (`Game 1` – `Game 20`)
 
