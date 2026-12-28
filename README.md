@@ -47,6 +47,13 @@ No extra companion backend or container is required — Stash runs directly on y
 
 ---
 
+## Firmware Compatibility
+
+* **Tested on:** PS5 firmware **14.42**
+* **Expected compatibility:** Older jailbroken PS5 firmware versions capable of running `kstuff`, `ShadowMount+`, and `elfldr`.
+
+---
+
 ## Prerequisites
 
 ### Host (PC / Mac / NAS / Docker)
@@ -75,21 +82,25 @@ No extra companion backend or container is required — Stash runs directly on y
 
 ## Install on PS5
 
-1. Copy `Stash.ffpfsc` to `/data/homebrew/Stash.ffpfsc` on your PS5 (or `<USB>/homebrew/Stash.ffpfsc`).
-2. Let **ShadowMount+** scan and mount it, then launch **Stash** from the PS5 home screen.
-3. On first launch, test your **ps5upload** server URL and add the folders containing your game images/packages.
+Download whichever package format you prefer from the GitHub Releases page:
+
+* **`Stash.ffpfsc`** — compressed image (~12 MiB, smallest download). Copy to `/data/homebrew/Stash.ffpfsc` (or `<USB>/homebrew/Stash.ffpfsc`) for **ShadowMount+**.
+* **`Stash.exfat`** — uncompressed exFAT image (`ext` / `exfat`). Copy to `/data/homebrew/Stash.exfat` (or `<USB>/homebrew/Stash.exfat`) for **ShadowMount+**.
+* **`Stash.pkg`** — standard PKG package. Install via your PS5 Package Installer / `elfldr` / `ps5upload`.
+
+After copying/installing, launch **Stash** from the PS5 home screen. On first launch, test your **ps5upload** server URL and add the folders containing your game images/packages.
 
 ---
 
 ## Building from Source
 
-Stash builds using the `overdrive-builder:ubuntu24` container (`ps5-react`) and packages into `Stash.ffpfsc` via `ghcr.io/phantomptr/ps5upload-engine-webui:latest` with unused companion ELFs stripped:
+Stash builds using the `overdrive-builder:ubuntu24` container (`ps5-react`) and packages into `Stash.ffpfsc`, `Stash.exfat`, and `Stash.pkg` via `ghcr.io/phantomptr/ps5upload-engine-webui:latest` with unused companion ELFs stripped:
 
 ```bash
 ./build.sh
 ```
 
-Outputs `dist/Stash.ffpfsc` (~11.8 MiB / `12,386,304` bytes verified) and `dist/Stash-PPSA99782.zip`.
+Outputs `dist/Stash.ffpfsc`, `dist/Stash.exfat`, `dist/Stash.pkg`, and `dist/Stash-PPSA99782.zip` (and copies `Stash.ffpfsc` to `/Users/bookamp/Documents/ps5-14.42/` if present). Tagging `v*` (e.g. `v1.0.0`) automatically builds and attaches all three formats to a GitHub Release via [release.yml](file:///Users/bookamp/Docker/PS5/stash/.github/workflows/release.yml).
 
 ### Generating Test Stubs (`Game 1` – `Game 20`)
 

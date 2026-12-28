@@ -5,4 +5,6 @@ dist/
 *.ffpkg
 *.ffpfs
 *.exfat
+*.pkg
+*.fpkg
 *.zip
