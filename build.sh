@@ -29,12 +29,26 @@ rm -f \
   "$DIST_DIR/$TITLE_ID/relauncher.elf"
 du -sh "$DIST_DIR/$TITLE_ID"
 
-echo "[stash] Packaging Stash.ffpfsc..."
-rm -f "$DIST_DIR/Stash.ffpfsc"
+echo "[stash] Packaging Stash.ffpfsc, Stash.exfat, and Stash.pkg..."
+CONTENT_ID="UP9000-${TITLE_ID}_00-STASH00000000000"
+rm -f "$DIST_DIR/Stash.ffpfsc" "$DIST_DIR/Stash.exfat" "$DIST_DIR/Stash.pkg" "$DIST_DIR/$CONTENT_ID.pkg"
+
 docker run --rm --entrypoint /ps5upload-engine \
   -v "$DIST_DIR:/work" \
   ghcr.io/phantomptr/ps5upload-engine-webui:latest \
   convert "/work/$TITLE_ID" --to ffpfsc --out /work --name Stash --full-verify
+
+docker run --rm --entrypoint /ps5upload-engine \
+  -v "$DIST_DIR:/work" \
+  ghcr.io/phantomptr/ps5upload-engine-webui:latest \
+  convert "/work/$TITLE_ID" --to exfat --out /work --name Stash --full-verify
+
+docker run --rm --entrypoint /ps5upload-engine \
+  -v "$DIST_DIR:/work" \
+  ghcr.io/phantomptr/ps5upload-engine-webui:latest \
+  convert "/work/$TITLE_ID" --to pkg --out /work --level fast --full-verify
+
+mv "$DIST_DIR/$CONTENT_ID.pkg" "$DIST_DIR/Stash.pkg"
 
 if [ -d "$DOC_STAGE" ]; then
   rm -f "$DOC_STAGE/Stash.exfat"
@@ -42,4 +56,4 @@ if [ -d "$DOC_STAGE" ]; then
   echo "[stash] Copied to $DOC_STAGE/Stash.ffpfsc (visible in ps5upload /documents-ps5-14.42)"
 fi
 
-ls -lh "$DIST_DIR/Stash.ffpfsc" "$DIST_DIR/Stash-$TITLE_ID.zip"
+ls -lh "$DIST_DIR/Stash.ffpfsc" "$DIST_DIR/Stash.exfat" "$DIST_DIR/Stash.pkg" "$DIST_DIR/Stash-$TITLE_ID.zip"
