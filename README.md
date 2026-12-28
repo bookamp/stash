@@ -1,30 +1,34 @@
 # Stash
 
-Stash is a standalone PS5 app that lets you browse your game library hosted on a **[ps5upload](https://github.com/phantomptr/ps5upload)** server, install games in the background straight from the console, and cleanly uninstall games with the option to **keep your saves** or **delete the game and all local saves**.
+**Manage your PC/Mac/NAS PS5 game library directly from your couch.**
 
-No extra companion backend or container is required — Stash runs directly on your PS5 (`ps5-react`) and talks to your existing `ps5upload` server and on-console tools.
+If you keep PS5/PS4 backups on a computer or server using **[ps5upload](https://github.com/phantomptr/ps5upload)**, installing a game normally means walking back to a computer or opening a browser to check what you have and push it over—and uninstalling later leaves you guessing which saves exist across local profiles.
+
+**Stash** puts your `ps5upload` folders straight onto your PS5 TV screen with DualSense controls:
+- **See everything at a glance:** Browse your chosen `ps5upload` folders on the PS5 and immediately tell which games are already installed vs. ready to pull down.
+- **Install from the PS5 in the background:** Start an install right from your console—`ps5upload` streams the package to your internal/USB/M.2 drive in the background so you can keep browsing or switch to another game while it finishes.
+- **Uninstall cleanly on your terms:** Stash detects existing saves across all local PS5 user profiles and lets you choose **Uninstall (Keep Saves)** or **Uninstall + Delete Saves** without leaving orphaned AppDB entries or leftover files behind.
+- **Nothing new to host:** Unlike apps that require their own server or Docker container, Stash talks directly to the `ps5upload` server and on-console tools (`ShadowMount+`, `elfldr`, `kstuff`) you already run.
 
 ![Stash Library Grid](docs/screenshots/library-grid.png)
 
 ---
 
-## Features
+## How It Works
 
-- **Folder-Based Game Scanning:** Point Stash at one or more folders (with per-folder subfolder recursion) on your `ps5upload` server and ignore everything else on your host.
-- **Broad Package & Image Support:** Detects and installs `.ffpfsc`, `.ffpkg`, `.ffpfs`, `.exfat`, `.pkg`, and `.fpkg` titles (`PS5` and `PS4`).
-- **Setup Wizard & Offline Gate:** On first launch, Stash tests your `ps5upload` URL and asks which folders to scan. If `ps5upload` is unreachable on startup, Stash lets you retry or change servers instead of showing partial data.
-- **Background Installs with Progress & Cancel:**
-  - Shows a live circular progress ring and percentage directly on the game tile and detail modal while files transfer.
-  - Transfers keep running in the background while you browse Stash or switch to another PS5 app/game (`ps5upload` runs on the host and streams to your console).
-  - Supports cancelling in-flight transfers.
-- **Smart Storage Selection & Space Check:**
-  - Only asks you to pick a drive when multiple real drives are mounted (Internal `/data`, M.2 `/mnt/ext*`, or USB `/mnt/usb*`). When only Internal Storage is present, installs start directly.
-  - Checks free space against package size before starting so installs that won't fit are blocked upfront.
-- **Full Uninstall with Save Management:**
-  - Automatically scans `/user/home/*/savedata*` (`savedata`, `savedata_prospero`, `savedata_prospero_meta`) across all local PS5 profiles so you know if saves exist before uninstalling.
-  - **Uninstall (Keep Saves)** unmounts and removes the game image/AppDB entry while keeping local save data intact.
-  - **Uninstall + Delete Saves** deletes the game, AppDB registration, and all local user saves after confirmation.
-- **Continuous Grid Navigation:** Filter tabs (`All`, `Installed`, `Not Installed`, `PS5`, `PS4`) stay in a separate top bar while the library grid scrolls continuously row-to-row with `Left`/`Right` and column-locked `Up`/`Down`.
+1. Point **Stash** at your running `ps5upload` server and choose the folders holding your `.ffpfsc`, `.ffpkg`, `.ffpfs`, `.exfat`, `.pkg`, or `.fpkg` files.
+2. **Stash** compares what is in those folders against what is already installed/mounted on your PS5.
+3. Selecting **Install** triggers a host-to-PS5 transfer while checking free space and drive mounts; selecting **Uninstall** cleanly removes the game (with or without saves) and refreshes the library automatically.
+
+---
+
+## Highlights
+
+- **Folder & Subfolder Control:** Pick exact `ps5upload` directories (and toggle recursive subfolder scanning per folder) so unrelated files never clutter your library.
+- **Live Progress & Cancel:** Circular progress rings show real-time transfer progress on both the game card and detail screen, with a working cancel option.
+- **Single-Drive Fast Path & Space Guard:** Automatically skips the drive picker when only Internal Storage is present, and blocks installs if a package won't fit in free space.
+- **First-Run Setup & Offline Gate:** Guides you through testing your `ps5upload` connection and selecting folders on first launch, and lets you retry or change servers if `ps5upload` is offline.
+- **Continuous Grid Navigation:** Filter tabs (`All`, `Installed`, `Not Installed`, `PS5`, `PS4`) sit in a separate top bar while the library grid moves continuously across rows (`Left`/`Right`) and keeps columns aligned (`Up`/`Down`).
 
 ---
 
