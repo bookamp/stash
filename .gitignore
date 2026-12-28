@@ -1,0 +1,8 @@
+dist/
+.stub-work/
+.DS_Store
+*.ffpfsc
+*.ffpkg
+*.ffpfs
+*.exfat
+*.zip
