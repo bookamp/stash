@@ -1,4 +1,4 @@
-# Stash (`PPSA99782`)
+# Stash
 
 Stash is a standalone PS5 app that lets you browse your game library hosted on a **[ps5upload](https://github.com/phantomptr/ps5upload)** server, install games in the background straight from the console, and cleanly uninstall games with the option to **keep your saves** or **delete the game and all local saves**.
 
@@ -43,7 +43,7 @@ No extra companion backend or container is required — Stash runs directly on y
 | ![Uninstall Wipe Confirm](docs/screenshots/uninstall-wipe-confirm.png)<br>*Confirmation prompt before wiping a game and local user saves* | ![Settings and Folders](docs/screenshots/settings-folders.png)<br>*ps5upload server URL, connection test, and active folder selection* |
 
 ![Stash on PS5 Home Screen](docs/screenshots/ps5-home.png)
-*Stash (`PPSA99782`) and mounted game packages on the PS5 home screen.*
+*Stash and mounted game packages on the PS5 home screen.*
 
 ---
 
@@ -100,7 +100,7 @@ Stash builds using the `overdrive-builder:ubuntu24` container (`ps5-react`) and 
 ./build.sh
 ```
 
-Outputs `dist/Stash.ffpfsc`, `dist/Stash.exfat`, `dist/Stash.pkg`, and `dist/Stash-PPSA99782.zip` (and copies `Stash.ffpfsc` to `/Users/bookamp/Documents/ps5-14.42/` if present). Tagging `v*` (e.g. `v1.0.0`) automatically builds and attaches all three formats to a GitHub Release via [release.yml](file:///Users/bookamp/Docker/PS5/stash/.github/workflows/release.yml).
+Outputs `dist/Stash.ffpfsc`, `dist/Stash.exfat`, and `dist/Stash.pkg` (and copies `Stash.ffpfsc` to `/Users/bookamp/Documents/ps5-14.42/` if present). Tagging `v*` (e.g. `v1.0.0`) automatically builds and attaches all three formats to a GitHub Release via [.github/workflows/release.yml](.github/workflows/release.yml).
 
 ### Generating Test Stubs (`Game 1` – `Game 20`)
 
@@ -119,13 +119,13 @@ This builds `stub-template/` (`Game 1`–`Game 20`, `PPSA99801`–`PPSA99820`) i
 ```text
 stash/
 ├── app/
-│   ├── app.json                   # PS5 title manifest (PPSA99782)
+│   ├── app.json                   # PS5 title manifest
 │   ├── index.jsx                  # Main screen, grid navigation, setup gate & job polling
 │   ├── sounds.js                  # UI audio feedback
 │   ├── assets/                    # Fonts, background artwork, sound effects
 │   ├── sce_sys/icon0.png          # Home screen icon
 │   ├── state/
-│   │   ├── settings.js            # /data/ps5-react/PPSA99782 settings & /download0 migration
+│   │   ├── settings.js            # Persistent app & folder settings
 │   │   ├── ps5upload-client.js    # Host directory scan & package metadata inspection
 │   │   └── console-ops.js         # Installs, ShadowMount+ / AppDB uninstall, drives & saves
 │   └── ui/                        # Circular cards, progress ring, modals, wizard, keyboard
