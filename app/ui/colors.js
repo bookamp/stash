@@ -1,0 +1,17 @@
+export const colors = {
+  canvas: '#020b18',
+  surface: '#07162ccc',
+  surfaceSolid: '#08172e',
+  surface2: '#0b213f',
+  surface3: '#133159',
+  line: '#94c5ff2e',
+  fg: '#f8fafc',
+  muted: '#cbd5e1',
+  subtle: '#94a3b8',
+  blue: '#0284c7',
+  blueHover: '#0ea5e9',
+  cyan: '#38bdf8',
+  mint: '#34d399',
+  amber: '#fbbf24',
+  danger: '#ef4444',
+};
